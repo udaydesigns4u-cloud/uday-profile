@@ -438,6 +438,66 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
   .tiles li.svc { flex-direction: row; align-items: center; }
   .svc-visual { width: 16mm; height: 11mm; flex: none; border-radius: 2mm; }
 }
+/* UI pass: motion and feedback. Screen only, so the print layout does not use any of it. Movement is limited to the no-preference query, so reduced-motion visitors see the same page, still. */
+@media screen {
+  .hero-grid { z-index: 1; }
+  .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; z-index: 0; }
+  .hero::before { inset: -25%; background: radial-gradient(circle at 22% 30%, rgba(200, 16, 46, .32), transparent 42%), radial-gradient(circle at 80% 72%, rgba(255, 99, 116, .18), transparent 40%); }
+  .hero::after { width: 70vmax; height: 70vmax; right: -28vmax; top: -30vmax; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .09); }
+  .photo-frame { position: relative; }
+  .photo-frame::after { content: ""; position: absolute; inset: -9px; border-radius: 36px; border: 2px solid var(--red-bright); opacity: 0; pointer-events: none; }
+
+  /* Tap feedback: a clear hover and press state on every button */
+  .btn:active { transform: translateY(1px) scale(.97); }
+  .btn-red:active { background: var(--red-deep); }
+  .btn-white:hover { background: var(--paper); }
+  .btn-white:active { background: #e6e7ec; }
+  .btn-ghost:active { background: rgba(255, 255, 255, .14); }
+  .btn-whatsapp:active { background: #1ebe5a; }
+  .bio-more { transition: transform .15s ease, background .2s ease; }
+  .bio-more:hover { background: #2c2e36; }
+  .bio-more:active { transform: scale(.97); }
+  .btn > span[aria-hidden="true"] { display: inline-block; }
+
+  /* Service cards: a small lift on hover, and the card picture moves a little faster */
+  .zones li, .tiles li.svc { transition: translate .25s ease, box-shadow .25s ease; }
+  .zones li:hover, .tiles li.svc:hover { box-shadow: 0 14px 28px -16px rgba(22, 23, 27, .45); }
+  .svc-visual svg { transition: scale .3s ease; }
+  .tiles li.svc:hover .svc-visual svg { scale: 1.05; }
+  .tiles li.svc:hover .svc-visual * { animation-duration: .9s; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Header: a slow drift of soft colour and one faint ring that spreads out, hinting at reach */
+  .hero::before { animation: hero-drift 16s ease-in-out infinite alternate; }
+  .hero::after { animation: hero-reach 9s ease-out infinite; }
+  /* Photo: a soft ring that pulses behind the frame */
+  .photo-frame::after { animation: photo-pulse 3.2s ease-out infinite; }
+  /* Call and WhatsApp buttons: a small moving icon and a gentle pulse */
+  .call-btn .ico { animation: call-wiggle 3.5s ease-in-out infinite; }
+  .btn-whatsapp .wa-ico { animation: wa-bob 3s ease-in-out infinite; }
+  .btn-whatsapp { animation: btn-pulse 2.8s ease-out infinite; }
+  .call-btn { animation: btn-pulse-red 2.8s ease-out infinite; }
+  /* Arrows on buttons nudge forward on hover */
+  .btn:hover > span[aria-hidden="true"] { transform: translateX(4px); }
+  .btn > span[aria-hidden="true"] { transition: transform .2s ease; }
+  /* Scroll reveal: sections fade and rise in. Only added by the script below, so with JavaScript off everything stays visible */
+  .js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .js-reveal .reveal.is-in { opacity: 1; transform: none; }
+  /* Service cards: the lift on hover */
+  .zones li:hover, .tiles li.svc:hover { translate: 0 -4px; }
+}
+
+@keyframes hero-drift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.08); } }
+@keyframes hero-reach { 0% { transform: scale(.55); opacity: 0; } 20% { opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes photo-pulse { 0% { transform: scale(.96); opacity: .7; } 70%, 100% { transform: scale(1.06); opacity: 0; } }
+@keyframes call-wiggle { 0%, 72%, 100% { transform: rotate(0); } 76% { transform: rotate(-14deg); } 80% { transform: rotate(12deg); } 84% { transform: rotate(-8deg); } 88% { transform: rotate(4deg); } 92% { transform: rotate(0); } }
+@keyframes wa-bob { 0%, 70%, 100% { transform: translateY(0); } 75% { transform: translateY(-3px); } 80% { transform: translateY(0); } 85% { transform: translateY(-2px); } 90% { transform: translateY(0); } }
+@keyframes btn-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); } }
+@keyframes btn-pulse-red { 0% { box-shadow: 0 0 0 0 rgba(200, 16, 46, .45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(200, 16, 46, 0); } }
+@media print {
+  .js-reveal .reveal, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -684,6 +744,28 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
     if (!form.checkValidity()) { form.reportValidity(); return; }
     window.location.href = buildLeadMailto(form);
   });
+})();
+</script>
+<script>
+(function () {
+  // Scroll reveal: sections fade and rise in as they reach the screen. Nothing is hidden unless this script runs and motion is allowed.
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) { return; }
+  var items = document.querySelectorAll(".services .wrap, .bio-intro, .bio-body, .band, .contact .wrap, .enquiry-intro, .enquiry-card");
+  if (!items.length) { return; }
+  document.documentElement.classList.add("js-reveal");
+  var io = new IntersectionObserver(function (entries, observer) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add("is-in");
+        observer.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  for (var j = 0; j < items.length; j++) {
+    items[j].classList.add("reveal");
+    io.observe(items[j]);
+  }
 })();
 </script>
 </body>
