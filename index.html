@@ -187,6 +187,10 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 .zone-ico { flex: none; width: 56px; height: 56px; border-radius: 16px; background: var(--red); color: #fff; display: grid; place-items: center; }
 .zone-ico .ico { width: 28px; height: 28px; }
 .specialists { margin: 1.75rem 0 0; font-size: 1.125rem; font-weight: 700; color: var(--ink); }
+/* Specialist icons: four small generic line drawings in the blank space under the specialists line. Inline SVG, no motion, so reduced-motion visitors see the same page. */
+.spec-icons { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; }
+.spec-icons li { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; color: var(--ink); }
+.spec-icons svg { width: 32px; height: 32px; flex: none; color: var(--red); }
 
 /* About: intro column and three short blocks; then full-width bands for expertise, experience, philosophy and identity */
 .bio-top { display: grid; gap: 2.25rem; padding: 4.5rem 0 3.5rem; }
@@ -436,6 +440,7 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 @media print {
   .svc-strip { height: 10mm; border-radius: 3mm; margin: 0 0 3mm; }
   .stand-visual { display: none !important; }
+  .spec-icons { display: none !important; }
   .tiles li.svc { flex-direction: row; align-items: center; }
   .svc-visual { width: 16mm; height: 11mm; flex: none; border-radius: 2mm; }
 }
@@ -576,6 +581,12 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
         <li><span class="zone-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/></svg></span><span>Website Development And Promotions</span></li>
       </ul>
       <p class="specialists">Specialists in Handling Ads and Creatives, Concept Reels and Voice Overs.</p>
+      <ul class="spec-icons" aria-label="Areas of specialist work">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5l11-6v16l-11-6H4z"/><path d="M9 20l2 7h2.5l-2-6.5"/><path d="M24 12c1.8 1.2 1.8 6.8 0 8"/></svg><span>Ads</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25l1.5-5L21 6.5a2.1 2.1 0 0 1 3 3L11.5 23 7 25z"/><path d="M18.5 9l3 3"/></svg><span>Creatives</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="4"/><path d="M8 6v20M24 6v20"/><path d="M14.5 12.5v7l6-3.5z"/></svg><span>Reels</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="4" width="8" height="14" rx="4"/><path d="M8 15a8 8 0 0 0 16 0"/><path d="M16 23v4M12 27h8"/></svg><span>Voiceovers</span></li>
+      </ul>
     </div>
   </section>
 
