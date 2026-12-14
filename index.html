@@ -435,6 +435,7 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 }
 @media print {
   .svc-strip { height: 10mm; border-radius: 3mm; margin: 0 0 3mm; }
+  .stand-visual { display: none !important; }
   .tiles li.svc { flex-direction: row; align-items: center; }
   .svc-visual { width: 16mm; height: 11mm; flex: none; border-radius: 2mm; }
 }
@@ -488,6 +489,24 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
   .zones li:hover, .tiles li.svc:hover { translate: 0 -4px; }
 }
 
+/* Stand-out visual: a three-step flow with a moving line, a dot that travels along it, and bars that rise above the text. Inline SVG and CSS only; the graphic has no words in it. Still for reduced motion. */
+.zone-ico { position: relative; }
+.stand-visual { display: flex; justify-content: center; background: var(--dark); border-top: 4px solid var(--red); border-radius: 18px; padding: 1.1rem 1rem; margin: 0 0 1.5rem; overflow: hidden; }
+.stand-visual svg { display: block; width: 100%; max-width: 400px; height: auto; }
+.stand-dash { stroke-dasharray: 8 10; }
+.stand-dot { opacity: 0; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .stand-dash { animation: stand-dash 1.2s linear infinite; }
+  .stand-dot { animation: stand-travel 3.6s ease-in-out infinite; }
+  .stand-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: stand-rise 3s ease-in-out infinite; }
+  .stand-pop { transform-box: fill-box; transform-origin: 50% 50%; animation: stand-pop 2.6s ease-in-out infinite; }
+  .zone-ico::after { content: ""; position: absolute; inset: -6px; border-radius: 22px; border: 2px solid var(--red); opacity: 0; pointer-events: none; animation: zone-ring 2.6s ease-out infinite; }
+}
+@keyframes stand-dash { to { stroke-dashoffset: -18; } }
+@keyframes stand-travel { 0% { transform: translateX(0); opacity: 0; } 10%, 85% { opacity: 1; } 100% { transform: translateX(280px); opacity: 0; } }
+@keyframes stand-rise { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@keyframes stand-pop { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.06); } }
+@keyframes zone-ring { 0% { transform: scale(.92); opacity: .8; } 100% { transform: scale(1.3); opacity: 0; } }
 @keyframes hero-drift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.08); } }
 @keyframes hero-reach { 0% { transform: scale(.55); opacity: 0; } 20% { opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
 @keyframes photo-pulse { 0% { transform: scale(.96); opacity: .7; } 70%, 100% { transform: scale(1.06); opacity: 0; } }
@@ -549,6 +568,7 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
     <div class="wrap">
       <p class="eyebrow">What I do</p>
       <h2>How I help your business stand out</h2>
+      <div class="stand-visual"><svg viewBox="0 0 400 140" aria-hidden="true" focusable="false"><path d="M60 44H340" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/><path class="stand-dash" d="M60 44H340" fill="none" stroke="#ff6374" stroke-width="3" stroke-linecap="round"/><circle class="stand-dot" cx="60" cy="44" r="4.5" fill="#ffffff"/><rect class="stand-bar" x="42" y="108" width="36" height="20" rx="4" fill="#c8102e"/><rect class="stand-bar" style="animation-delay:-1s" x="182" y="90" width="36" height="38" rx="4" fill="#c8102e"/><rect class="stand-bar" style="animation-delay:-2s" x="322" y="70" width="36" height="58" rx="4" fill="#ff6374"/><circle class="stand-pop" cx="60" cy="44" r="24" fill="#c8102e" stroke="#ffffff" stroke-width="3"/><g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="57" cy="41" r="6"/><path d="M61.5 45.5L66 50"/></g><circle class="stand-pop" style="animation-delay:-.9s" cx="200" cy="44" r="24" fill="#c8102e" stroke="#ffffff" stroke-width="3"/><g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M189 35H211V49H204L200 53L196 49H189Z"/></g><circle class="stand-pop" style="animation-delay:-1.8s" cx="340" cy="44" r="24" fill="#c8102e" stroke="#ffffff" stroke-width="3"/><g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M331 52L338 45L343 49L350 41"/><path d="M344 41H350V47"/></g></svg></div>
       <p class="answer">I am Uday Vamsse Beesetti, a Digital Marketing Consultant in Vijayawada, Andhra Pradesh, India. I help businesses with Google Ads, Meta advertising, SEO, local SEO, website strategy and development, and lead generation. I work with healthcare, education, real estate, retail, professional services, startups and hospitality businesses. For businesses in Vijayawada, I offer Google promotions, social media promotion and WhatsApp marketing as part of a practical digital marketing plan.</p>
       <ul class="zones" aria-label="Strong zones">
         <li><span class="zone-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></span><span>Google Promotions</span></li>
