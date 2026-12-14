@@ -195,6 +195,27 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 .bio-body { display: grid; gap: .9rem; min-width: 0; }
 .bio-block { margin: 0; background: var(--paper); border-radius: 14px; padding: 1.1rem 1.35rem; max-width: 62ch; }
 .bio-block p, .bio-block { color: var(--ink); }
+
+/* Bio visual summary: four short points joined by a flow line that moves gently, then the full text under "Read more". CSS only, inline SVG icons. */
+.flow { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .9rem; position: relative; }
+.flow::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(1rem + 21px); width: 2px; z-index: 0; background: repeating-linear-gradient(to bottom, var(--red) 0 6px, transparent 6px 12px); background-size: 2px 12px; background-repeat: repeat-y; animation: flow-line 1.2s linear infinite; }
+.flow-step { position: relative; z-index: 1; margin: 0; display: flex; align-items: center; gap: .9rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; min-width: 0; font-weight: 600; line-height: 1.35; animation: flow-in .5s ease both; }
+.flow-step:nth-child(2) { animation-delay: .12s; }
+.flow-step:nth-child(3) { animation-delay: .24s; }
+.flow-step:nth-child(4) { animation-delay: .36s; }
+.flow-ico { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--red-tint); color: var(--red); display: grid; place-items: center; }
+.flow-ico .ico { width: 22px; height: 22px; }
+.flow-text { min-width: 0; overflow-wrap: anywhere; }
+.flow-text strong { color: var(--ink); }
+.bio-toggle { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.bio-more { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .6rem 1.25rem; border-radius: 999px; background: var(--dark); color: #fff; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.bio-more::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s ease; }
+.bio-toggle:checked ~ .bio-more::after { transform: rotate(-135deg); }
+.bio-toggle:focus-visible ~ .bio-more { outline: 3px solid var(--red-bright); outline-offset: 3px; }
+.bio-full { display: none; gap: .9rem; }
+.bio-toggle:checked ~ .bio-full { display: grid; margin-top: 1rem; }
+@keyframes flow-line { from { background-position: 0 0; } to { background-position: 0 12px; } }
+@keyframes flow-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .band { padding: 4rem 0; }
 .band-paper { background: var(--paper); }
 .band-red { background: var(--red); color: #fff; }
@@ -317,6 +338,10 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .svc-strip *, .svc-visual * { animation: none !important; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .flow::before, .flow-step { animation: none !important; }
+  .bio-more::after { transition: none; }
+}
 
 /* Print and PDF: A4 with even margins. The hero reads photo left, words right; the sections stack in one clean column, with cards kept whole and headings kept with the text under them. Colours print (the red BNI button, the dark hero and contact band). */
 @page { size: A4; margin: 14mm 14mm 15mm; }
@@ -358,6 +383,8 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
   .bio-intro * { break-after: auto; page-break-after: auto; }
   .bio-body { display: grid; gap: 2.5mm; }
   .bio-block { max-width: none; padding: 3mm 4mm; font-size: 10pt; break-inside: avoid; }
+  .flow, .bio-more, .bio-toggle { display: none !important; }
+  .bio-full, .bio-toggle:checked ~ .bio-full { display: grid !important; margin-top: 0; gap: 2.5mm; }
   .band { padding: 6mm 0; }
   .band-red { padding: 7mm 0; }
   .band-red blockquote p { font-size: 15pt; max-width: none; line-height: 1.35; }
@@ -480,10 +507,20 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
         <h2>Transforming Businesses Through Digital Strategy, Technology &amp; Creative Marketing</h2>
       </div>
       <div class="bio-body">
-        <p class="bio-block">Uday Vamsse Beesetti is an experienced Digital Marketing Consultant with over 14 years of experience in digital marketing, online brand development, performance advertising and business growth strategies.</p>
-        <p class="bio-block">With experience serving 300+ clients and managing advertising investments exceeding ₹3.3 crore, he brings a practical understanding of how businesses can leverage digital platforms to build visibility, generate qualified leads, strengthen customer engagement and achieve measurable business growth.</p>
-        <p class="bio-block">His approach combines strategic thinking, creative communication, audience intelligence and performance-driven execution.</p>
-        <p class="bio-block">Based in Vijayawada, Andhra Pradesh, Uday helps local businesses with Google promotions, social media promotion and WhatsApp marketing. Businesses looking for digital marketing help in Vijayawada can reach him directly by phone, WhatsApp or email.</p>
+        <ol class="flow" aria-label="Summary at a glance">
+          <li class="flow-step"><span class="flow-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="flow-text"><strong>14+ years</strong> of experience in digital marketing</span></li>
+          <li class="flow-step"><span class="flow-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="flow-text"><strong>300+ clients</strong> served, with <strong>&#8377;3.3 crore+</strong> in advertising investments managed</span></li>
+          <li class="flow-step"><span class="flow-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="flow-text"><strong>Vijayawada based</strong>, helping local businesses</span></li>
+          <li class="flow-step"><span class="flow-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l18-7v16L3 13z"/><path d="M11 13v5a2 2 0 0 1-4 0v-3"/></svg></span><span class="flow-text"><strong>Google, social media and WhatsApp</strong> marketing</span></li>
+        </ol>
+        <input type="checkbox" id="bio-read-more" class="bio-toggle">
+        <label class="bio-more" for="bio-read-more">Read more</label>
+        <div class="bio-full">
+            <p class="bio-block">Uday Vamsse Beesetti is an experienced Digital Marketing Consultant with over 14 years of experience in digital marketing, online brand development, performance advertising and business growth strategies.</p>
+            <p class="bio-block">With experience serving 300+ clients and managing advertising investments exceeding ₹3.3 crore, he brings a practical understanding of how businesses can leverage digital platforms to build visibility, generate qualified leads, strengthen customer engagement and achieve measurable business growth.</p>
+            <p class="bio-block">His approach combines strategic thinking, creative communication, audience intelligence and performance-driven execution.</p>
+            <p class="bio-block">Based in Vijayawada, Andhra Pradesh, Uday helps local businesses with Google promotions, social media promotion and WhatsApp marketing. Businesses looking for digital marketing help in Vijayawada can reach him directly by phone, WhatsApp or email.</p>
+        </div>
       </div>
     </div>
 
