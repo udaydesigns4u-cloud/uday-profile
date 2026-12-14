@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://udaydesigns4u-cloud.github.io/uday-profile/sitemap.xml
